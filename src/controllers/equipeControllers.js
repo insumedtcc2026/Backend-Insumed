@@ -224,7 +224,7 @@ export default {
         return res.status(409).json({ error: 'Só é possível cancelar convites ainda não usados e dentro da validade.' });
       }
       await knex('convite_equipe').where('cnv_id', convite.cnv_id).update({ cnv_cancelado_em: knex.fn.now() });
-      return res.status(200).json({ message: 'Convite cancelado.' });
+      return res.status(204).end();
     } catch (error) {
       console.error('Erro ao cancelar convite:', error);
       return res.status(500).json({ error: 'Erro ao cancelar convite' });
